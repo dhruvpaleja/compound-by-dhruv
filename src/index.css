@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/* Compound's own typefaces, hotlinked from compoundplanning.com (served with CORS *).
+   Monument Grotesk Medium is the heaviest cut Compound ships, so it also answers for 700. */
+@font-face { font-family: "Monument"; src: url("https://compoundplanning.com/_next/static/media/ABCMonumentGrotesk-Regular.2d098261.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Monument"; src: url("https://compoundplanning.com/_next/static/media/ABCMonumentGrotesk-Medium.e913b0fd.woff2") format("woff2"); font-weight: 500 700; font-display: swap; }
+@font-face { font-family: "Signifier"; src: url("https://compoundplanning.com/_next/static/media/Signifier-Regular.5162cd64.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+@theme {
+  --color-ink: #171717;
+  --color-char: #2d2d2d;
+  --color-iron: #373737;
+  --color-ash: #5a5a5a;
+  --color-mute: #7d7d7d;
+  --color-line: #e8e8e8;
+  --color-fog: #f8f8f8;
+  --color-cloud: #ededed;
+  --color-iris: #4d68eb;
+  --color-lilac: #efeafd;
+  --color-pine: #14673a;
+  --color-mint: #e6f2ea;
+  --font-sans: "Monument", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: "Signifier", Georgia, "Times New Roman", serif;
+}
+
+html { background: #fff; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { font-family: var(--font-sans); color: var(--color-ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+@layer base { h1, h2, h3 { text-wrap: balance; } }
+p { text-wrap: pretty; }
+::selection { background: var(--color-ink); color: #fff; }
+:focus-visible { outline: 3px solid var(--color-iris); outline-offset: 3px; border-radius: 10px; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+@keyframes caret { 50% { opacity: 0; } }
+.caret::after { content: ""; display: inline-block; width: 1.5px; height: 1.05em; margin-left: 2px; vertical-align: -0.15em; background: currentColor; animation: caret 1s steps(1) infinite; }
+/* Compound's black pill button with a soft sheen */
+.pill { background: linear-gradient(180deg, #3a3a3a, #121212); color: #fff; box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 8px 22px -10px rgba(0,0,0,.6); }
+.pill:hover { background: linear-gradient(180deg, #4a4a4a, #1a1a1a); }
+.card { background: #fff; border: 1px solid var(--color-line); box-shadow: 0 30px 60px -40px rgba(0,0,0,.35); }
+mark { background: var(--color-lilac); color: inherit; padding: 0 .15em; border-radius: 4px; }
+mark.tok { background: #fde8e6; color: #a0322a; font-family: ui-monospace, Menlo, monospace; font-size: .9em; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
